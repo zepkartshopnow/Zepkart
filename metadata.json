@@ -1,0 +1,6 @@
+{
+  "name": "ZEPKART",
+  "description": "Single-store e-commerce shopping app and shop owner admin dashboard in ₹ (English & Hindi).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

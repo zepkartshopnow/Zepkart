@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Product category in the ZEPKART storefront.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Category name in English" },
+        "nameHi": { "type": "string", "description": "Category name in Hindi" },
+        "iconName": { "type": "string", "description": "Icon identifier" },
+        "sortOrder": { "type": "integer", "description": "Display sort order" },
+        "active": { "type": "boolean", "description": "Whether category is active" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["name", "iconName", "sortOrder", "active", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Single-store product item listed by the shop owner.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "nameHi": { "type": "string" },
+        "description": { "type": "string" },
+        "descriptionHi": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "mrp": { "type": "number" },
+        "price": { "type": "number" },
+        "stock": { "type": "integer" },
+        "imageUrl": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "offerTag": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "categoryId", "categoryName", "mrp", "price", "stock", "featured", "active", "ratingAvg", "ratingCount", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer rating and review on a product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount coupon created by the shop owner.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "discountType": { "type": "string", "enum": ["PERCENT", "FLAT"] },
+        "discountValue": { "type": "number" },
+        "maxDiscountInr": { "type": "number" },
+        "minOrderInr": { "type": "number" },
+        "description": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "discountValue", "maxDiscountInr", "minOrderInr", "active", "createdAt"]
+    },
+    "ShopSettings": {
+      "title": "ShopSettings",
+      "description": "Storewide branding, delivery charges, contact, and policies.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "shopAddress": { "type": "string" },
+        "deliveryChargeInr": { "type": "number" },
+        "freeDeliveryThresholdInr": { "type": "number" },
+        "returnPolicy": { "type": "string" },
+        "termsAndConditions": { "type": "string" },
+        "privacyPolicy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopName", "contactNumber", "whatsappNumber", "shopAddress", "deliveryChargeInr", "freeDeliveryThresholdInr", "returnPolicy", "termsAndConditions", "privacyPolicy"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile containing PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "createdAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Saved customer delivery address.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "line1": { "type": "string" },
+        "line2": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "pincode": { "type": "string" },
+        "label": { "type": "string", "enum": ["Home", "Work", "Other"] },
+        "defaultAddress": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "phone", "line1", "city", "state", "pincode", "label", "defaultAddress", "createdAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Item in a customer's shopping cart.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "quantity", "createdAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Favourite product saved by customer.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order placed in ZEPKART.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotalInr": { "type": "number" },
+        "deliveryChargeInr": { "type": "number" },
+        "discountInr": { "type": "number" },
+        "totalInr": { "type": "number" },
+        "couponCode": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "RAZORPAY"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "REFUND_REQUESTED", "REFUNDED", "FAILED"] },
+        "razorpayPaymentId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"] },
+        "returnStatus": { "type": "string", "enum": ["NONE", "REQUESTED", "APPROVED", "REJECTED", "COMPLETED"] },
+        "cancelReason": { "type": "string" },
+        "returnReason": { "type": "string" },
+        "estimatedDelivery": { "type": "string" },
+        "trackingNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "customerEmail", "customerPhone", "shippingAddress", "items", "subtotalInr", "deliveryChargeInr", "discountInr", "totalInr", "paymentMethod", "paymentStatus", "status", "returnStatus", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Store product categories managed by Admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Store product catalog managed by Admin."
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer product reviews scoped to userId."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupons managed by Admin."
+    },
+    "/shop_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/ShopSettings" },
+      "description": "Storefront configuration and legal policies."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profiles accessible only by owner userId or Admin."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/Address" },
+      "description": "Customer saved delivery addresses."
+    },
+    "/users/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Customer shopping cart items."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer wishlist items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders viewable by order userId or Admin."
+    }
+  }
+}
